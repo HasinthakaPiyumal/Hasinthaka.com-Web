@@ -1,75 +1,9 @@
-"use client";
-
-import React, { useState } from "react";
-import { useForm } from "react-hook-form";
-import { motion } from "framer-motion";
-import {
-    Mail,
-    MapPin,
-    Github,
-    Linkedin,
-    Facebook,
-    Send,
-    MessageSquare,
-    FileText,
-} from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
+import React from "react";
+import { Mail, MapPin, Github, Linkedin, FileText } from "lucide-react";
 import { IconBrandWhatsapp } from "@tabler/icons-react";
-
-type FormValues = {
-    name: string;
-    email: string;
-    subject: string;
-    message: string;
-};
+import ContactForm from "./ContactForm";
 
 export default function ContactSection() {
-    const [isSubmitting, setIsSubmitting] = useState(false);
-    const [formStatus, setFormStatus] = useState<"idle" | "success" | "error">("idle");
-
-    const {
-        register,
-        handleSubmit,
-        reset,
-        formState: { errors },
-    } = useForm<FormValues>();
-
-    const onSubmit = async (data: FormValues) => {
-        setIsSubmitting(true);
-
-        try {
-            await new Promise((resolve) => setTimeout(resolve, 1000));
-            setFormStatus("success");
-            reset();
-            setTimeout(() => setFormStatus("idle"), 5000);
-        } catch (error) {
-            setFormStatus("error");
-        } finally {
-            setIsSubmitting(false);
-        }
-    };
-
-    const containerVariants = {
-        hidden: { opacity: 0 },
-        visible: {
-            opacity: 1,
-            transition: {
-                staggerChildren: 0.1,
-            },
-        },
-    };
-
-    const itemVariants = {
-        hidden: { opacity: 0, y: 20 },
-        visible: {
-            opacity: 1,
-            y: 0,
-            transition: { duration: 0.5 },
-        },
-    };
-
     return (
         <section id="contact" className="min-h-screen w-full relative bg-gradient-to-b from-gray-950 to-gray-900 py-4 sm:py-12 overflow-hidden">
             {/* Background elements - Keep for all screen sizes */}
@@ -82,21 +16,6 @@ export default function ContactSection() {
             {/* Content */}
             <div className="container mx-auto px-4 relative z-10 flex flex-col items-center justify-center">
                 {/* Section header - Added for better structure */}
-                {/* <motion.div
-                    className="text-center mb-8 sm:mb-12"
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.5 }}
-                >
-                    <h2 className="text-2xl sm:text-3xl font-bold text-white mb-2">
-                        Get In <span className="text-blue-400">Touch</span>
-                    </h2>
-                    <div className="w-16 sm:w-24 h-1 bg-blue-400 mx-auto mb-3 sm:mb-4"></div>
-                    <p className="text-gray-400 text-xs sm:text-sm max-w-md">
-                        Have a question or want to work together? Feel free to contact me.
-                    </p>
-                </motion.div> */}
 
                 <div className="text-center sm:mb-4">
                     <div className="text-center sm:mb-4">
@@ -108,22 +27,16 @@ export default function ContactSection() {
                 </div>
                 <div className="grid grid-cols-1 md:grid-cols-5 gap-4 sm:gap-8 w-full max-w-5xl">
                     {/* Contact Info Column */}
-                    <motion.div
-                        className="md:col-span-2"
-                        variants={containerVariants}
-                        initial="hidden"
-                        whileInView="visible"
-                        viewport={{ once: true }}
-                    >
+                    <div data-reveal="stagger" className="md:col-span-2">
                         <div className="bg-gray-900/50 backdrop-blur-md rounded-xl sm:rounded-2xl p-4 sm:p-6 border border-gray-800 h-full">
-                            <motion.div variants={itemVariants} className="mb-4 sm:mb-8">
+                            <div data-reveal-child style={{ "--reveal-delay": "0.0s" } as React.CSSProperties} className="mb-4 sm:mb-8">
                                 <h3 className="text-lg sm:text-xl font-semibold text-white mb-2 sm:mb-4">Contact Information</h3>
                                 <p className="text-gray-400 text-xs sm:text-sm mb-3 sm:mb-6">
                                     Feel free to reach out through any of these channels. I'll get back to you as soon as possible.
                                 </p>
 
                                 <div className="space-y-3 sm:space-y-4">
-                                    <motion.div variants={itemVariants} className="flex items-start">
+                                    <div data-reveal-child style={{ "--reveal-delay": "0.1s" } as React.CSSProperties} className="flex items-start">
                                         <div className="flex items-center justify-center w-8 h-8 sm:w-10 sm:h-10 rounded-lg bg-gradient-to-br from-blue-500/20 to-blue-600/20 mr-3 sm:mr-4">
                                             <Mail className="w-4 h-4 sm:w-5 sm:h-5 text-blue-400" />
                                         </div>
@@ -133,9 +46,9 @@ export default function ContactSection() {
                                                 hasinthakapiyumal@gmail.com
                                             </a>
                                         </div>
-                                    </motion.div>
+                                    </div>
 
-                                    <motion.div variants={itemVariants} className="flex items-start">
+                                    <div data-reveal-child style={{ "--reveal-delay": "0.2s" } as React.CSSProperties} className="flex items-start">
                                         <div className="flex items-center justify-center w-8 h-8 sm:w-10 sm:h-10 rounded-lg bg-gradient-to-br from-purple-500/20 to-purple-600/20 mr-3 sm:mr-4">
                                             <MapPin className="w-4 h-4 sm:w-5 sm:h-5 text-purple-400" />
                                         </div>
@@ -143,11 +56,11 @@ export default function ContactSection() {
                                             <p className="text-gray-400 text-xs">Location</p>
                                             <p className="text-white text-xs sm:text-sm">Sri Lanka</p>
                                         </div>
-                                    </motion.div>
+                                    </div>
                                 </div>
-                            </motion.div>
+                            </div>
 
-                            <motion.div variants={itemVariants}>
+                            <div data-reveal-child style={{ "--reveal-delay": "0.3s" } as React.CSSProperties}>
                                 <h3 className="text-lg sm:text-xl font-semibold text-white mb-2 sm:mb-4">Connect With Me</h3>
                                 <div className="grid grid-cols-4 xs:grid-cols-3 gap-2 sm:gap-3">
                                     <SocialLink
@@ -181,18 +94,12 @@ export default function ContactSection() {
                                         color="from-gray-700 to-gray-800"
                                     />
                                 </div>
-                            </motion.div>
+                            </div>
                         </div>
-                    </motion.div>
+                    </div>
 
                     {/* Contact Form Column */}
-                    <motion.div
-                        className="md:col-span-3"
-                        initial={{ opacity: 0, x: 20 }}
-                        whileInView={{ opacity: 1, x: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 0.6, delay: 0.2 }}
-                    >
+                    <div data-reveal="left" style={{ "--reveal-delay": "0.2s" } as React.CSSProperties} className="md:col-span-3">
                         <div className="bg-gray-900/50 backdrop-blur-md rounded-xl sm:rounded-2xl p-4 sm:p-6 border border-gray-800 relative overflow-hidden">
                             {/* Gradient decorations - keep but make smaller on mobile */}
                             <div className="absolute -top-5 sm:-top-10 -right-5 sm:-right-10 w-20 sm:w-40 h-20 sm:h-40 bg-gradient-to-br from-blue-600/20 to-transparent rounded-full blur-xl sm:blur-2xl" />
@@ -200,97 +107,9 @@ export default function ContactSection() {
 
                             <h3 className="text-lg sm:text-xl font-semibold text-white mb-3 sm:mb-6">Send Me a Message</h3>
 
-                            <form onSubmit={handleSubmit(onSubmit)} className="space-y-3 sm:space-y-4 relative z-10">
-                                <div className="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4">
-                                    <div>
-                                        <label htmlFor="name" className="block text-xs sm:text-sm text-gray-400 mb-1">Your Name</label>
-                                        <Input
-                                            id="name"
-                                            className={`bg-gray-800/50 border h-9 sm:h-10 text-sm ${errors.name ? "border-red-500" : "border-gray-700"} focus:border-blue-500 text-white`}
-                                            {...register("name", { required: "Name is required" })}
-                                        />
-                                        {errors.name && <p className="text-red-500 text-[10px] sm:text-xs mt-0.5 sm:mt-1">{errors.name.message}</p>}
-                                    </div>
-
-                                    <div>
-                                        <label htmlFor="email" className="block text-xs sm:text-sm text-gray-400 mb-1">Your Email</label>
-                                        <Input
-                                            id="email"
-                                            className={`bg-gray-800/50 border h-9 sm:h-10 text-sm ${errors.email ? "border-red-500" : "border-gray-700"} focus:border-blue-500 text-white`}
-                                            {...register("email", {
-                                                required: "Email is required",
-                                                pattern: {
-                                                    value: /^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i,
-                                                    message: "Invalid email address"
-                                                }
-                                            })}
-                                        />
-                                        {errors.email && <p className="text-red-500 text-[10px] sm:text-xs mt-0.5 sm:mt-1">{errors.email.message}</p>}
-                                    </div>
-                                </div>
-
-                                <div>
-                                    <label htmlFor="subject" className="block text-xs sm:text-sm text-gray-400 mb-1">Subject</label>
-                                    <Input
-                                        id="subject"
-                                        className={`bg-gray-800/50 border h-9 sm:h-10 text-sm ${errors.subject ? "border-red-500" : "border-gray-700"} focus:border-blue-500 text-white`}
-                                        {...register("subject", { required: "Subject is required" })}
-                                    />
-                                    {errors.subject && <p className="text-red-500 text-[10px] sm:text-xs mt-0.5 sm:mt-1">{errors.subject.message}</p>}
-                                </div>
-
-                                <div>
-                                    <label htmlFor="message" className="block text-xs sm:text-sm text-gray-400 mb-1">Message</label>
-                                    <Textarea
-                                        id="message"
-                                        className={`bg-gray-800/50 border text-sm ${errors.message ? "border-red-500" : "border-gray-700"} focus:border-blue-500 text-white min-h-[80px] sm:min-h-[120px]`}
-                                        {...register("message", { required: "Message is required" })}
-                                    />
-                                    {errors.message && <p className="text-red-500 text-[10px] sm:text-xs mt-0.5 sm:mt-1">{errors.message.message}</p>}
-                                </div>
-
-                                <Button
-                                    type="submit"
-                                    disabled={isSubmitting}
-                                    className="w-full text-white border-0 h-9 sm:h-11 relative overflow-hidden group text-xs sm:text-sm"
-                                >
-                                    <span className="absolute inset-0 w-full h-full bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></span>
-                                    <span className="relative flex items-center justify-center gap-1 sm:gap-2">
-                                        {formStatus === "idle" && (
-                                            <>
-                                                <Send className="w-3 h-3 sm:w-4 sm:h-4" />
-                                                Send Message
-                                            </>
-                                        )}
-                                        {isSubmitting && "Sending..."}
-                                        {formStatus === "success" && "Message Sent!"}
-                                        {formStatus === "error" && "Error! Try Again"}
-                                    </span>
-                                </Button>
-
-                                {formStatus === "success" && (
-                                    <motion.div
-                                        initial={{ opacity: 0, y: 10 }}
-                                        animate={{ opacity: 1, y: 0 }}
-                                        className="text-green-500 text-xs sm:text-sm flex items-center gap-1"
-                                    >
-                                        <MessageSquare className="w-3 h-3 sm:w-4 sm:h-4" />
-                                        Thanks for reaching out! I'll get back to you soon.
-                                    </motion.div>
-                                )}
-
-                                {formStatus === "error" && (
-                                    <motion.div
-                                        initial={{ opacity: 0, y: 10 }}
-                                        animate={{ opacity: 1, y: 0 }}
-                                        className="text-red-500 text-xs sm:text-sm flex items-center gap-1"
-                                    >
-                                        Something went wrong. Please try again later.
-                                    </motion.div>
-                                )}
-                            </form>
+                            <ContactForm />
                         </div>
-                    </motion.div>
+                    </div>
                 </div>
             </div>
             <Footer />
@@ -331,9 +150,3 @@ function Footer() {
     );
 }
 
-// Add this to your styles or in a style tag
-// @media (min-width: 400px) {
-//   .xs\:grid-cols-3 {
-//     grid-template-columns: repeat(3, minmax(0, 1fr));
-//   }
-// }

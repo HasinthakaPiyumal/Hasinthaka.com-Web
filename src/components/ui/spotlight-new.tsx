@@ -1,6 +1,4 @@
-"use client";
 import React from "react";
-import { motion } from "framer-motion";
 
 type SpotlightProps = {
     gradientFirst?: string;
@@ -26,29 +24,11 @@ export const SpotlightNew = ({
     xOffset = 100,
 }: SpotlightProps = {}) => {
     return (
-        <motion.div
-            initial={{
-                opacity: 0,
-            }}
-            animate={{
-                opacity: 1,
-            }}
-            transition={{
-                duration: 1.5,
-            }}
-            className="pointer-events-none inset-0 h-full w-full absolute"
+        <div className="animate-fade-in z-40 pointer-events-none inset-0 h-full w-full absolute"
         >
-            <motion.div
-                animate={{
-                    x: [0, xOffset, 0],
-                }}
-                transition={{
-                    duration,
-                    repeat: Infinity,
-                    repeatType: "reverse",
-                    ease: "easeInOut",
-                }}
-                className="absolute top-0 left-0 w-screen h-screen z-40 pointer-events-none"
+            <div
+                style={{ "--sway-x": `${xOffset}px`, animationDuration: `${duration}s` } as React.CSSProperties}
+                className="animate-sway absolute top-0 left-0 w-screen h-screen z-40 pointer-events-none"
             >
                 <div
                     style={{
@@ -79,19 +59,11 @@ export const SpotlightNew = ({
                     }}
                     className={`absolute top-0 left-0 origin-top-left`}
                 />
-            </motion.div>
+            </div>
 
-            <motion.div
-                animate={{
-                    x: [0, -xOffset, 0],
-                }}
-                transition={{
-                    duration,
-                    repeat: Infinity,
-                    repeatType: "reverse",
-                    ease: "easeInOut",
-                }}
-                className="absolute top-0 right-0 w-screen h-screen z-40 pointer-events-none"
+            <div
+                style={{ "--sway-x": `${-xOffset}px`, animationDuration: `${duration}s` } as React.CSSProperties}
+                className="animate-sway absolute top-0 right-0 w-screen h-screen z-40 pointer-events-none"
             >
                 <div
                     style={{
@@ -122,7 +94,7 @@ export const SpotlightNew = ({
                     }}
                     className={`absolute top-0 right-0 origin-top-right`}
                 />
-            </motion.div>
-        </motion.div>
+            </div>
+        </div>
     );
 };

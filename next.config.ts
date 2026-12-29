@@ -6,6 +6,9 @@ const nextConfig: NextConfig = {
   distDir: "out",
   images: { unoptimized: true },
 
+  // Single page site: inlining the CSS saves a render-blocking request
+  experimental: { inlineCss: true },
+
   // Rewrites to support PostHog ingestion endpoints
   async rewrites() {
     return [

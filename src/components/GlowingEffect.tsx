@@ -2,7 +2,19 @@
 
 import { memo, useCallback, useEffect, useRef } from "react";
 import { cn } from "@/lib/utils";
-import { animate } from "motion/react";
+
+/** Tweens from -> to with an ease-out curve. Returns a cancel function. */
+function tween(from: number, to: number, seconds: number, onUpdate: (value: number) => void) {
+    const start = performance.now();
+    let frame = 0;
+    const step = (now: number) => {
+        const t = Math.min(Math.max((now - start) / (seconds * 1000), 0), 1);
+        onUpdate(from + (to - from) * (1 - Math.pow(1 - t, 5)));
+        if (t < 1) frame = requestAnimationFrame(step);
+    };
+    frame = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(frame);
+}
 
 interface GlowingEffectProps {
     blur?: number;
@@ -32,6 +44,7 @@ const GlowingEffect = memo(
         const containerRef = useRef<HTMLDivElement>(null);
         const lastPosition = useRef({ x: 0, y: 0 });
         const animationFrameRef = useRef<number>(0);
+        const cancelTween = useRef<() => void>(() => { });
 
         const handleMove = useCallback(
             (e?: MouseEvent | { x: number; y: number }) => {
@@ -85,12 +98,9 @@ const GlowingEffect = memo(
                     const angleDiff = ((targetAngle - currentAngle + 180) % 360) - 180;
                     const newAngle = currentAngle + angleDiff;
 
-                    animate(currentAngle, newAngle, {
-                        duration: movementDuration,
-                        ease: [0.16, 1, 0.3, 1],
-                        onUpdate: (value) => {
-                            element.style.setProperty("--start", String(value));
-                        },
+                    cancelTween.current();
+                    cancelTween.current = tween(currentAngle, newAngle, movementDuration, (value) => {
+                        element.style.setProperty("--start", String(value));
                     });
                 });
             },
@@ -110,6 +120,7 @@ const GlowingEffect = memo(
             });
 
             return () => {
+                cancelTween.current();
                 if (animationFrameRef.current) {
                     cancelAnimationFrame(animationFrameRef.current);
                 }

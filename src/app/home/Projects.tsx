@@ -1,15 +1,13 @@
-"use client"
-
-import { useState } from "react"
+import type { CSSProperties } from "react"
 import { Github, Play } from "lucide-react"
 import { Button } from "@/components/ui/button"
-import FuelMaster from "@/assets/images/projects/fuel-master.png"
-import Restaurant from "@/assets/images/projects/helataure.png"
-import FarmIt from "@/assets/images/projects/farm-it.png"
-import BotCpanel from "@/assets/images/projects/bot-cpanel.png"
-import HabitFlow from "@/assets/images/projects/habit-flow.jpg"
-import GameLand from "@/assets/images/projects/game-land.png"
-import TodoMate from "@/assets/images/projects/todo-mate.jpg"
+import FuelMaster from "@/assets/images/projects/fuel-master.webp"
+import Restaurant from "@/assets/images/projects/helataure.webp"
+import FarmIt from "@/assets/images/projects/farm-it.webp"
+import BotCpanel from "@/assets/images/projects/bot-cpanel.webp"
+import HabitFlow from "@/assets/images/projects/habit-flow.webp"
+import GameLand from "@/assets/images/projects/game-land.webp"
+import TodoMate from "@/assets/images/projects/todo-mate.webp"
 import Image from "next/image"
 const projects = [
     {
@@ -85,8 +83,6 @@ const projects = [
 ]
 
 export default function ProjectShowcase() {
-    const [hoveredCard, setHoveredCard] = useState<number | null>(null)
-
     return (
         <section className="relative w-full h-full bg-[#0b0b0f] overflow-hidden py-8 sm:py-20">
             {/* Background Effects */}
@@ -128,15 +124,9 @@ export default function ProjectShowcase() {
                         {projects.slice(0, 6).map((project, index) => (
                             <div
                                 key={`first-${project.id}`}
-                                className="flex-shrink-0 hover:rotate-x-0 hover:rotate-y-0 hover:rotate-z-0 transition-transform duration-500 ease-out"
-
+                                className="flex-shrink-0"
                             >
-                                <ProjectCard
-                                    project={project}
-                                    isHovered={hoveredCard === project.id}
-                                    onHover={() => setHoveredCard(project.id)}
-                                    onLeave={() => setHoveredCard(null)}
-                                />
+                                <ProjectCard project={project} />
                             </div>
                         ))}
                     </div>
@@ -145,58 +135,26 @@ export default function ProjectShowcase() {
                         {projects.map((project, index) => (
                             <div
                                 key={`first-${project.id}`}
-                                className="flex-shrink-0 hover:rotate-x-0 hover:rotate-y-0 hover:rotate-z-0 transition-transform duration-500 ease-out"
-                                style={{
-                                    transform: hoveredCard === project.id ? '' : `perspective(1000px) rotateX(${5 + (index % 3) * 2}deg) rotateY(${-10 + (index % 2) * 20}deg) rotateZ(${-2 + (index % 3)}deg)`,
-                                }}
+                                className="project-tilt flex-shrink-0"
+                                style={{ "--tilt": `perspective(1000px) rotateX(${5 + (index % 3) * 2}deg) rotateY(${-10 + (index % 2) * 20}deg) rotateZ(${-2 + (index % 3)}deg)` } as CSSProperties}
                             >
-                                <ProjectCard
-                                    project={project}
-                                    isHovered={hoveredCard === project.id}
-                                    onHover={() => setHoveredCard(project.id)}
-                                    onLeave={() => setHoveredCard(null)}
-                                />
+                                <ProjectCard project={project} />
                             </div>
                         ))}
                         {/* Duplicate set for seamless loop */}
                         {projects.map((project, index) => (
                             <div
                                 key={`second-${project.id}`}
-                                className="flex-shrink-0"
-                                style={{
-                                    transform: `perspective(1000px) rotateX(${5 + (index % 3) * 2}deg) rotateY(${-10 + (index % 2) * 20}deg) rotateZ(${-2 + (index % 3)}deg)`,
-                                }}
+                                aria-hidden="true"
+                                className="project-tilt flex-shrink-0"
+                                style={{ "--tilt": `perspective(1000px) rotateX(${5 + (index % 3) * 2}deg) rotateY(${-10 + (index % 2) * 20}deg) rotateZ(${-2 + (index % 3)}deg)` } as CSSProperties}
                             >
-                                <ProjectCard
-                                    project={project}
-                                    isHovered={hoveredCard === project.id}
-                                    onHover={() => setHoveredCard(project.id)}
-                                    onLeave={() => setHoveredCard(null)}
-                                />
+                                <ProjectCard project={project} focusable={false} />
                             </div>
                         ))}
                     </div>
                 </div>
             </div>
-
-            <style jsx>{`
-        @keyframes scroll-diagonal {
-          0% {
-            transform: translateX(0) translateY(0);
-          }
-          100% {
-            transform: translateX(-50%) translateY(-10px);
-          }
-        }
-        
-        .animate-scroll-diagonal {
-          animation: scroll-diagonal 30s linear infinite;
-        }
-        
-        .bg-gradient-radial {
-          background: radial-gradient(circle, var(--tw-gradient-stops));
-        }
-      `}</style>
 
 
             <div className="text-center absolute bottom-8 ml-[50%] transform -translate-x-1/2 w-[350px] sm:w-[560px]">
@@ -208,25 +166,13 @@ export default function ProjectShowcase() {
     )
 }
 
-function ProjectCard({
-    project,
-    isHovered,
-    onHover,
-    onLeave,
-}: {
-    project: (typeof projects)[0]
-    isHovered: boolean
-    onHover: () => void
-    onLeave: () => void
-}) {
+function ProjectCard({ project, focusable = true }: { project: (typeof projects)[0]; focusable?: boolean }) {
     return (
         <div
             className={`
         relative w-full h-full md:w-80 md:h-96 group cursor-pointer transition-all duration-500 ease-out
-        ${isHovered ? "scale-110 z-20" : "scale-100 z-10"}
+        scale-100 z-10 hover:scale-110 hover:z-20
       `}
-            onMouseEnter={onHover}
-            onMouseLeave={onLeave}
         >
             {/* Card Background with Glow */}
             <div
@@ -234,7 +180,7 @@ function ProjectCard({
         absolute inset-0 rounded-xl md:rounded-2xl transition-all duration-500
         bg-gradient-to-br ${project.gradient}
         border border-white/10
-        ${isHovered ? "shadow-2xl shadow-blue-500/20 border-white/20" : "shadow-lg shadow-black/20"}
+        shadow-lg shadow-black/20 group-hover:shadow-2xl group-hover:shadow-blue-500/20 group-hover:border-white/20
       `}
             >
                 {/* Inner glow effect */}
@@ -245,7 +191,7 @@ function ProjectCard({
                     className={`
           absolute top-0 left-1/2 transform -translate-x-1/2 -translate-y-1/2
           w-16 h-16 md:w-32 md:h-32 bg-white/10 rounded-full blur-2xl transition-opacity duration-500
-          ${isHovered ? "opacity-100" : "opacity-0"}
+          opacity-0 group-hover:opacity-100
         `}
                 />
             </div>
@@ -292,20 +238,23 @@ function ProjectCard({
                 {/* Action Buttons */}
                 <div className="flex gap-1 md:gap-2 mt-auto">
                     <Button
-                        onClick={() => { if (window) window.open(project.demoUrl, "_blank") }}
+                        asChild
                         className="flex-1 h-7 md:h-auto text-xs md:text-sm bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-500 hover:to-purple-500 text-white border-0 px-2 md:px-3"
                     >
-                        <Play className="w-3 h-3 md:w-4 md:h-4 mr-1 md:mr-2" />
-                        <span className="hidden xs:inline">View</span>
-                        <span className="hidden md:inline"> Project</span>
+                        <a href={project.demoUrl} tabIndex={focusable ? undefined : -1} target="_blank" rel="noopener noreferrer" aria-label={`View Project: ${project.title}`}>
+                            <Play className="w-3 h-3 md:w-4 md:h-4 mr-1 md:mr-2" />
+                            <span className="hidden xs:inline">View</span>
+                            <span className="hidden md:inline"> Project</span>
+                        </a>
                     </Button>
                     <Button
-                        onClick={() => { if (window) window.open(project.githubUrl, "_blank") }}
-
+                        asChild
                         variant="outline"
                         className="h-7 md:h-auto border-white/20 text-white hover:bg-white/10 px-2"
                     >
-                        <Github className="w-3 h-3 md:w-4 md:h-4" />
+                        <a href={project.githubUrl} tabIndex={focusable ? undefined : -1} target="_blank" rel="noopener noreferrer" aria-label={`${project.title} source code on GitHub`}>
+                            <Github className="w-3 h-3 md:w-4 md:h-4" />
+                        </a>
                     </Button>
                 </div>
             </div>
@@ -315,7 +264,7 @@ function ProjectCard({
                 className={`
         absolute -inset-1 rounded-xl md:rounded-2xl transition-opacity duration-500 -z-10
         bg-gradient-to-r from-blue-600/20 via-purple-600/20 to-pink-600/20 blur-xl
-        ${isHovered ? "opacity-100" : "opacity-0"}
+        opacity-0 group-hover:opacity-100
       `}
             />
         </div>

@@ -20,8 +20,7 @@ import {
     Monitor,
     Cloud,
 } from "lucide-react"
-import { motion } from "framer-motion"
-import { useInView } from "react-intersection-observer"
+import type { CSSProperties } from "react"
 
 const skillsData = [
     {
@@ -105,18 +104,12 @@ export default function SkillsSection() {
     return (
         <div className="h-full w-full bg-gray-950 text-white">
             <section className="py-8 sm:py-16 px-4 max-w-7xl mx-auto">
-                <motion.div
-                    className="text-center mb-8 sm:mb-12"
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.6 }}
-                >
+                <div data-reveal className="text-center mb-8 sm:mb-12">
                     <h2 className="text-xl sm:text-2xl font-bold text-white mb-2">
                         My <span className="text-blue-400">Skills</span>
                     </h2>
                     <div className="w-16 sm:w-24 h-1 bg-blue-400 mx-auto mb-4 sm:mb-6"></div>
-                </motion.div>
+                </div>
 
                 {/* Skills Grid - Updated for better mobile layout */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3 sm:gap-6">
@@ -149,23 +142,8 @@ type SkillCategory = {
 };
 
 function SkillCard({ category, index }: { category: SkillCategory; index: number }) {
-    const [ref, inView] = useInView({
-        triggerOnce: true,
-        threshold: 0.1,
-        rootMargin: "0px 0px -50px 0px", // Adjusted for mobile
-    })
-
     return (
-        <motion.div
-            ref={ref}
-            initial={{ opacity: 0, y: 20, scale: 0.95 }}
-            animate={inView ? { opacity: 1, y: 0, scale: 1 } : { opacity: 0, y: 20, scale: 0.95 }}
-            transition={{
-                duration: 0.5,
-                delay: index * 0.1,
-                ease: "easeOut",
-            }}
-        >
+        <div data-reveal style={{ "--reveal-delay": `${index * 0.1}s` } as CSSProperties}>
             <Card className="bg-gray-900/50 border-gray-800 hover:bg-gray-900/70 transition-all duration-300 hover:scale-105 group h-full flex flex-col">
                 <CardHeader className="pb-2 sm:pb-4 px-3 sm:px-6 pt-3 sm:pt-6">
                     <CardTitle className="flex items-center gap-2 sm:gap-3 text-base sm:text-xl">
@@ -178,14 +156,10 @@ function SkillCard({ category, index }: { category: SkillCategory; index: number
                 <CardContent className="px-3 sm:px-6 pb-3 sm:pb-6 pt-0">
                     <div className="flex flex-wrap gap-1.5 sm:gap-2">
                         {category.skills.map((skill: Skill, skillIndex: number) => (
-                            <motion.div
+                            <div
                                 key={skillIndex}
-                                initial={{ opacity: 0, scale: 0.8 }}
-                                animate={inView ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.8 }}
-                                transition={{
-                                    duration: 0.3,
-                                    delay: index * 0.1 + skillIndex * 0.05,
-                                }}
+                                data-reveal-child
+                                style={{ "--reveal-delay": `${index * 0.1 + skillIndex * 0.05}s` } as CSSProperties}
                             >
                                 <Badge
                                     variant="secondary"
@@ -194,11 +168,11 @@ function SkillCard({ category, index }: { category: SkillCategory; index: number
                                     {skill.icon}
                                     {skill.name}
                                 </Badge>
-                            </motion.div>
+                            </div>
                         ))}
                     </div>
                 </CardContent>
             </Card>
-        </motion.div>
+        </div>
     )
 }
